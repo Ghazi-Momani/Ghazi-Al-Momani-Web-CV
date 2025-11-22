@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ghazi Al-Momani | Robotics Trainer & Automotive Engineer</title>
+  <meta name="description" content="Ghazi Al-Momani — mechanical and automotive engineer working on robotics, diagnostics, and hands-on prototyping for real-world problems and educational robotics." />
+  <meta name="author" content="Ghazi Al-Momani" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Images/favicon-32.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root{
+      --primary:#1e90ff;
+      --secondary:#00c4b4;
+      --accent:#ff6b6b;
+      --bg:#f5f7fb;
+      --ink:#2d3436;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    body.dark{
+      --bg:#0b1020;
+      --ink:#e5e7eb;
+      --card:#151a2b;
+      --muted:#9aa5b1;
+    }
+    html,body{margin:0;padding:0;font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+
+    /* Nav */
+    .nav{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);border-bottom:1px solid #ddd;z-index:50;}
+    .nav .wrap{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;}
+    .brand .badge{width:36px;height:36px;border-radius:50%;background:linear-gradient(45deg,var(--primary),var(--secondary));color:#fff;display:grid;place-items:center;}
+    .actions{display:flex;align-items:center;gap:8px;}
+    .ghost{padding:8px 12px;border-radius:10px;border:1px solid:#ccc;background:#fff;cursor:pointer;}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:30px auto;padding:20px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;}}
+    .card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:20px;}
+    .hero h1{margin:0 0 10px;font-size:2rem;}
+    .sub{color:var(--muted);margin-bottom:16px;}
+
+    /* Profile & icons */
+    .tools{display:flex;gap:10px;justify-content:center;}
+    .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:none;box-shadow:var(--shadow);transition:.2s;}
+    .icon-btn.mail{background:#EA4335;color:#fff;}
+    .icon-btn.linkedin{background:#0A66C2;color:#fff;}
+    .icon-btn.contact{background:#10B981;color:#fff;}
+    .icon-btn:hover{transform:translateY(-2px);}
+
+    /* Layout wrapper */
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px 40px;}
+
+    /* Section headers */
+    section h2{margin:20px 0 14px;font-size:1.4rem;font-weight:800;}
+
+    /* Projects */
+    .proj-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+    .proj-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease;}
+    .proj-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.12);}
+    .proj-media{position:relative;height:380px;background:#0b1020;overflow:hidden;}
+    .proj-media img{width:100%;height:100%;object-fit:contain;background:#0b1020;}
+    .proj-body{padding:16px;background:var(--card);}
+    .proj-title{margin:0;font-size:1.1rem;font-weight:700;}
+    .proj-meta{color:var(--muted);font-size:.9rem;margin-bottom:8px;}
+    .proj-tags{display:flex;gap:6px;flex-wrap:wrap;}
+    .tag{background:#eef6ff;border:1px solid #dbeafe;padding:4px 8px;border-radius:8px;font-size:.8rem;}
+
+    /* Experience & Education */
+    .grid-2{display:grid;gap:16px;grid-template-columns:1fr;}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr;}}
+    .entry{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:16px;}
+    .entry h3{margin:.2rem 0;font-size:1.05rem;}
+    .meta{color:var(--muted);font-size:.92rem;margin-bottom:8px;}
+    .entry ul{margin:0;padding-left:18px;line-height:1.6;}
+    .entry li{margin:.2rem 0;}
+
+    /* Modal (project popup) */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+    }
+    .modal.open{display:flex;}
+    .modal-overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(15,23,42,0.75);
+    }
+    .modal-content{
+      position:relative;
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      max-width:900px;
+      width:90%;
+      max-height:90vh;
+      padding:20px;
+      z-index:101;
+      display:flex;
+      flex-direction:column;
+    }
+    .modal-body{
+      display:flex;
+      gap:16px;
+      flex-direction:column;
+    }
+    @media(min-width:800px){
+      .modal-body{flex-direction:row;}
+    }
+    .modal-images{
+      flex:1;
+      display:flex;
+      gap:10px;
+      overflow-x:auto;
+      padding-bottom:8px;
+    }
+    .modal-images img{
+      border-radius:12px;
+      flex:0 0 auto;
+      max-height:300px;
+    }
+    .modal-text{flex:1;}
+    .modal-title{margin:0;font-size:1.2rem;font-weight:700;}
+    .modal-meta{color:var(--muted);font-size:.9rem;margin:4px 0 10px;}
+    .modal-desc{margin:0;font-size:.95rem;line-height:1.5;}
+    .modal-close{
+      position:absolute;
+      top:10px;
+      right:10px;
+      background:transparent;
+      border:none;
+      font-size:1.6rem;
+      cursor:pointer;
+      color:var(--muted);
+    }
+
+    /* Footer */
+    footer{text-align:center;color:var(--muted);padding:20px;}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <div class="brand">
+        <div class="badge">GA</div>
+        Ghazi Al-Momani
+      </div>
+      <div class="actions">
+        <button id="themeBtn" class="ghost" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="card">
+      <h1>Robotics Trainer & Automotive Engineer</h1>
+      <p class="sub">Mechanical & automotive engineer • Robotics trainer • Hands-on prototyper</p>
+      <p>
+        <p>
+  I work in the field of innovation, robotics, and engineering education, with a strong focus on building
+  communities that learn, create, and explore together. I enjoy helping young people from all age groups
+  understand technology through hands-on experiences and making engineering more accessible to everyone.
+</p>
+      </p>
+    </div>
+    <aside class="card profile">
+      <div class="avatar" style="width:160px;height:160px;border-radius:50%;background:url('Images/Profile.jpg') center/cover;border:4px solid #fff;box-shadow:var(--shadow);margin:auto;"></div>
+      <div class="tools">
+        <a class="icon-btn mail" href="mailto:eng.ghazimomani@gmail.com" title="Email"><i class="fa-regular fa-envelope"></i></a>
+        <a class="icon-btn linkedin" href="https://www.linkedin.com/in/ghazi-al-momani/" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a class="icon-btn contact" href="#education" title="Contact"><i class="fa-solid fa-id-badge"></i></a>
+      </div>
+    </aside>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="proj-grid">
+
+        <!-- Mine Detection Rover -->
+        <article class="proj-card" data-project="mine-rover">
+          <div class="proj-media">
+            <img src="Images/Me with JODDB's Rover.jpg" alt="Mine Detection Rover">
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Mine Detection Rover</h3>
+            <div class="proj-meta">2022–2024</div>
+            <p>
+              Mine-detection rover combining a custom metal-detection sensor, RGB-D camera, and AI UXO recognition.
+              I co-led the mechanical design and prototyping; the rover was showcased at SOFEX 2024 and presented to
+              King Abdullah II and Crown Prince Hussein.
+            </p>
+          </div>
+        </article>
+
+        <!-- Smart Parking Drone -->
+        <article class="proj-card">
+          <div class="proj-media">
+            <img src="Images/Drone.jpg" alt="Smart Parking Drone">
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Smart Parking Drone</h3>
+            <div class="proj-meta">2022</div>
+            <p>
+              Quadcopter concept using YOLOv5 to detect free parking spots from around 30 m altitude.
+              Contributed the mechanical layout and packaging within a multidisciplinary university team.
+            </p>
+          </div>
+        </article>
+
+        <!-- SAQER Sumo Robot -->
+        <article class="proj-card" data-project="sumo">
+          <div class="proj-media">
+            <img src="Images/Sumo.jpg" alt="SAQER Sumo Robot">
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">SAQER Sumo Robot</h3>
+            <div class="proj-meta">2022–2024</div>
+            <p>
+              3 kg Sumo combat robot with a laser-cut steel chassis and modular 3D-printed mounts.
+              Iterated on wedge geometry, drivetrain and weight balance for national-level competitions.
+            </p>
+          </div>
+        </article>
+
+        <!-- Automotive Repair Shop UI -->
+        <article class="proj-card">
+          <div class="proj-media">
+            <img src="Images/Repair Shop Software.png" alt="Automotive Repair Shop UI">
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Automotive Repair Shop UI</h3>
+            <div class="proj-meta">2025</div>
+            <p>
+              Lightweight web interface for small garages to track bookings, diagnostics, and work orders —
+              built to bridge hands-on automotive diagnostics with simple, practical software tools.
+            </p>
+          </div>
+        </article>
+
+        <!-- Graduation Project: AI-Based Sumo Robot using Reinforcement Learning -->
+        <article class="proj-card" data-project="grad-sumo">
+          <div class="proj-media">
+            <img src="Images/WeBots Sim.png" alt="AI-Based Sumo Robot using Reinforcement Learning (Webots)">
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">AI-Based Sumo Robot using Reinforcement Learning</h3>
+            <div class="proj-meta">2025</div>
+            <p>
+              Graduation project in Webots where a Sumo robot learns attack, edge-avoidance, and recovery behaviours
+              through reinforcement learning, with a planned TinyML deployment on ESP32 hardware.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="grid-2">
+
+        <div class="entry">
+          <h3>Robotics Trainer — 966 Innovation Hub</h3>
+          <div class="meta">2025 – Present · Riyadh, Saudi Arabia</div>
+          <ul>
+            <li>Teach practical robotics and electronics sessions in the 966 Innovation Hub makerspace.</li>
+            <li>Guide school and university-level students through building and programming real robots.</li>
+            <li>Support the design and improvement of workshops, kits, and competition training paths.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Diagnostic Intern — Automotive Maintenance</h3>
+          <div class="meta">2024 – 2025 · Amman, Jordan</div>
+          <ul>
+            <li>Perform hands-on diagnostics and minor repairs on gasoline and hybrid vehicles.</li>
+            <li>Use oscilloscopes, multimeters, pressure/leak-down tests, and dial gauges to verify faults.</li>
+            <li>Help resolve complex cases that were previously misdiagnosed in other workshops.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Mechanical Engineer — JODDB</h3>
+          <div class="meta">Sep 2023 – Sep 2024 · Amman, Jordan</div>
+          <ul>
+            <li>Co-designed the mechanical system for a mine-detection rover showcased at SOFEX 2024.</li>
+            <li>Prepared SolidWorks models for 3D printing and CNC; supported calculations, materials, and budgeting.</li>
+            <li>Coordinated with manufacturing teams and presented the rover to King Abdullah II and Crown Prince Hussein.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid-2">
+        <div class="entry">
+          <h3>BSc Mechanical Engineering (Automotive focus) — Al-Balqa'a Applied University</h3>
+          <div class="meta">Sep 2020 – Sep 2025 · Amman, Jordan</div>
+          <ul>
+            <li>Core coursework in mechanical and automotive engineering with a strong focus on robotics and control.</li>
+            <li>Top of class; active IEEE member involved in workshops, conferences, and student robotics events.</li>
+            <li>Graduated: September 2025 (Third on class).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2025 Ghazi Al-Momani</footer>
+
+  <!-- Project Modal -->
+  <div id="projModal" class="modal" aria-hidden="true">
+    <div class="modal-overlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+      <button class="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <div class="modal-images"></div>
+        <div class="modal-text">
+          <h3 id="projModalTitle" class="modal-title"></h3>
+          <p class="modal-meta"></p>
+          <p class="modal-desc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Light/Dark theme toggle with persistence
+    (function(){
+      const btn=document.getElementById('themeBtn');
+      const saved=localStorage.getItem('theme');
+      const sysDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+      function apply(mode){
+        const dark=mode==='dark';
+        document.body.classList.toggle('dark',dark);
+        btn.innerHTML=dark?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+        localStorage.setItem('theme',dark?'dark':'light');
+      }
+      apply(saved?saved:(sysDark?'dark':'light'));
+      btn.addEventListener('click',()=>apply(document.body.classList.contains('dark')?'light':'dark'));
+    })();
+
+    // Project modal logic
+    (function(){
+      const projectDetails = {
+        "mine-rover": {
+          title: "Mine Detection Rover",
+          meta: "2022–2024",
+          images: [
+            "Images/Me with JODDB's Rover.jpg",
+            "Images/MineRover-2.jpg"
+          ],
+          desc: `Autonomous mine-detection rover developed with JODDB. I was one of the main mechanical designers,
+responsible for the chassis, sensor mounts, and serviceability. The rover combines a custom metal-detection sensor,
+an RGB-D camera, and an AI model to recognise UXOs and landmines, and was designed for both 3D printing and CNC
+fabrication. It was showcased at SOFEX 2024 and presented to King Abdullah II and Crown Prince Hussein.`
+        },
+        "sumo": {
+          title: "SAQER Sumo Robot",
+          meta: "2022–2024",
+          images: [
+            "Images/Sumo.jpg",
+            "Images/Sumo-2.jpg"
+          ],
+          desc: `3 kg Sumo combat robot with a low-profile wedge, high-torque drive and modular 3D-printed mounts.
+I iterated through several chassis versions to improve durability, traction, and centre of mass. The design balances
+performance, manufacturability, and cost, and has been used in national-level Sumo competitions and training.`
+        },
+        "grad-sumo": {
+          title: "AI-Based Sumo Robot using Reinforcement Learning",
+          meta: "2025",
+          images: [
+            "Images/WeBots Sim.png",
+            "Images/WeBots-Sim-2.png"
+          ],
+          desc: `Graduation project focusing on training an autonomous Sumo robot using reinforcement learning in Webots.
+The controller combines edge detection, IMU-based flip recovery, and opponent tracking, prioritising staying inside
+the ring while pushing the opponent out. The long-term goal is to deploy a TinyML version of the trained policy on
+ESP32 microcontrollers for a real-world 3 kg Sumo robot.`
+        }
+      };
+
+      const modal = document.getElementById("projModal");
+      const modalTitle = modal.querySelector(".modal-title");
+      const modalMeta = modal.querySelector(".modal-meta");
+      const modalDesc = modal.querySelector(".modal-desc");
+      const modalImages = modal.querySelector(".modal-images");
+      const overlay = modal.querySelector(".modal-overlay");
+      const closeBtn = modal.querySelector(".modal-close");
+
+      function openModal(key){
+        const data = projectDetails[key];
+        if(!data) return;
+
+        modalTitle.textContent = data.title || "";
+        modalMeta.textContent = data.meta || "";
+        modalDesc.textContent = data.desc || "";
+
+        modalImages.innerHTML = "";
+        (data.images || []).forEach(src => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = data.title || "Project image";
+          modalImages.appendChild(img);
+        });
+
+        modal.setAttribute("aria-hidden","false");
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(){
+        modal.setAttribute("aria-hidden","true");
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".proj-card[data-project]").forEach(card => {
+        const key = card.getAttribute("data-project");
+        const media = card.querySelector(".proj-media");
+        if(media){
+          media.addEventListener("click", () => openModal(key));
+        }
+      });
+
+      overlay.addEventListener("click", closeModal);
+      closeBtn.addEventListener("click", closeModal);
+      document.addEventListener("keydown", (e) => {
+        if(e.key === "Escape" && modal.classList.contains("open")){
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
